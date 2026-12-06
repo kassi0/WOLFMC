@@ -209,7 +209,7 @@ async fn main() {
     let port: u16 = std::env::var("PORT")
         .ok()
         .and_then(|v| v.parse().ok())
-        .unwrap_or(3000);
+        .unwrap_or(5003);
 
     let addr: SocketAddr = format!("{host}:{port}")
         .parse()

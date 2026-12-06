@@ -24,7 +24,7 @@ Todas as rotas públicas originais do site foram preservadas com suporte a naveg
 cargo run
 ```
 
-Por padrão, o servidor inicia em `http://127.0.0.1:3000`. Para alterar host ou porta:
+Por padrão, o servidor inicia em `http://127.0.0.1:5003`. Para alterar host ou porta:
 
 ```powershell
 $env:HOST = "0.0.0.0"
@@ -46,5 +46,5 @@ O projeto já inclui [Dockerfile](Dockerfile), [.dockerignore](.dockerignore) e 
 2. Em **Build method**, selecione **Repository**.
 3. Informe a URL do repositório Git privado no GitHub, ative **Authentication** e preencha seu usuário do GitHub + **Personal Access Token (PAT)** com permissão de leitura (`repo` ou `Contents: Read`).
 4. Em **Reference**, informe `refs/heads/main`, e em **Compose path**, mantenha `docker-compose.yml`.
-5. (Opcional) Em **Environment variables**, adicione `WOLFMC_PORT=8080` se quiser expor em outra porta externa (o padrão é `3000`).
+5. (Opcional) Em **Environment variables**, adicione `WOLFMC_PORT=8080` se quiser expor em outra porta externa (o padrão é `5003`).
 6. Clique em **Deploy the stack**. Os envios de inscrição e contato são persistidos no volume Docker `wolfmc_data` (`/app/data`).

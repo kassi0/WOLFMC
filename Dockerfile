@@ -25,13 +25,13 @@ COPY static ./static
 RUN mkdir -p /app/data && chown -R wolfmc:wolfmc /app
 
 ENV HOST=0.0.0.0 \
-    PORT=3000 \
+    PORT=5003 \
     RUST_LOG=wolfmc_web=info,tower_http=info
 
-EXPOSE 3000
+EXPOSE 5003
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -fsS "http://127.0.0.1:${PORT:-3000}/api/health" || exit 1
+    CMD curl -fsS "http://127.0.0.1:${PORT:-5003}/api/health" || exit 1
 
 USER wolfmc
 CMD ["/app/wolfmc-web"]
