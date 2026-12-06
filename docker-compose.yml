@@ -1,0 +1,25 @@
+services:
+  wolfmc-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wolfmc-web
+    restart: unless-stopped
+    ports:
+      - "${WOLFMC_PORT:-3000}:3000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      RUST_LOG: "wolfmc_web=info,tower_http=info"
+      TZ: "America/Bahia"
+    volumes:
+      - wolfmc_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  wolfmc_data:
